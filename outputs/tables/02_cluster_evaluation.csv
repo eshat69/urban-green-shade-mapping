@@ -1,0 +1,10 @@
+metric,K-Means
+silhouette (mean),0.462
+Calinski-Harabasz,401.49
+Davies-Bouldin,0.924
+bootstrap stability ARI (mean),0.859
+bootstrap stability ARI (5th pct),0.725
+ARI vs area label,0.083
+NMI vs area label,0.123
+"NDVI differs across clusters (epsilon^2, NDVI not a feature)",0.319
+Spearman: cluster rank vs 2nd-observer shade label,0.447

@@ -1,0 +1,23 @@
+### A. What limits these conclusions (read first)
+* **Clustered design.** The 599 points lie on 30 routes. Points on the same route are alike (ICC = 0.71), so the design effect is 14.4 and the data carry about **42 independent points**, not 599. Route-aware checks are reported next to the point-level p-values.
+* **Observer reliability.** Two observers agreed exactly on 45% of shade labels (weighted κ = 0.41). Label-based results (chi-square) inherit that noise; the % shade estimate is the more informative outcome.
+* **NDVI coverage and scale.** Valid NDVI covers 90 % (Dhanmondi), 48 % (Mirpur) and 92 % (Khilgaon) of points, and most valid values are negative (Notebook 01, Section 9). NDVI findings are rank-based and provisional until the extraction is checked.
+* **Derived columns excluded.** tree_presence_observed, tree_probability_dynamicworld, greenery_level_satellite_estimate are formulas of other columns, not independent measurements.
+* **Coordinates.** 20 points (route R09) have unusable coordinates and are excluded from spatial steps; on most routes point positions follow a regular computed pattern (Notebook 01, Section 5), so spatial results are approximate.
+* **Confounding and sampling.** Area, site type and road class are bundled, and routes were chosen by the team rather than randomly. Results describe the surveyed routes, not whole neighbourhoods, and do not isolate causes.
+
+### B. Findings
+**1. Shade differs between neighbourhoods.** Median observed shade cover: Khilgaon 45 %, Dhanmondi 34 %, Mirpur 0 %. Kruskal–Wallis H = 171.5, p < 0.001 (ε² = 0.29, large); the route-level test on 30 route means gives p = 0.006 (significant; Holm-adjusted p = 0.025). Pairwise point-level (Holm-adjusted): Dhanmondi vs Mirpur: δ = +0.52, p < 0.001; Dhanmondi vs Khilgaon: δ = -0.20, p < 0.001; Mirpur vs Khilgaon: δ = -0.74, p < 0.001.
+
+**2. Greenery indicators track shade.** Spearman correlations with observed shade %: NDVI: ρ = 0.63, 95 % route-bootstrap CI [0.48, 0.76], Holm p < 0.001; OSM trees: ρ = 0.59, 95 % route-bootstrap CI [0.44, 0.71], Holm p < 0.001; greenery (obs.): ρ = 0.80, 95 % route-bootstrap CI [0.71, 0.85], Holm p < 0.001 (same observer judged greenery and shade at the same moment, so this one is not independent evidence). Inside each area the NDVI correlation is Dhanmondi +0.63, Mirpur +0.60, Khilgaon +0.68, so the pattern is consistent in direction across areas. These are associations, not evidence that trees cause the shade measured.
+
+**3. Shade category and neighbourhood look associated point-by-point, but this does not survive the route-level test.** Area × shade label: χ²(4) = 61.4, p < 0.001 (naive), Cramér's V = 0.22; route-permutation test p = 0.142 (not significant). Nearby OSM park × shade label: V = 0.45, within-route permutation p < 0.001. Observed greenery × shade label: V = 0.71, within-route permutation p < 0.001.
+
+**4. Street-environment types.** K-Means (k = 6, silhouette-selected within 3–6) gives: C1: shade 5% (n=186, greenery 0.0/2, OSM trees 0.0); C2: shade 19% (n=135, greenery 0.5/2, OSM trees 1.8); C3: shade 27% (n=39, greenery 0.6/2, OSM trees 1.4); C4: shade 42% (n=61, greenery 1.2/2, OSM trees 0.1); C5: shade 64% (n=101, greenery 1.7/2, OSM trees 3.1); C6: shade 73% (n=57, greenery 2.0/2, OSM trees 2.5). Mean silhouette = 0.46 (weak structure, with the discrete-feature caveat); bootstrap stability ARI = 0.86; clusters match the neighbourhood label only partly (ARI = 0.08); NDVI, which was not a clustering feature, differs across clusters (ε² = 0.32), and cluster rank agrees with the second observer's shade label (ρ = 0.45). Adding NDVI (model B, n = 442) reproduces the partition with ARI = 0.58.
+
+**5. Exposed stretches (exploratory).** Points with < 10 % shade that fall into DBSCAN hotspots: Dhanmondi 13/56, Mirpur 56/123, Khilgaon 0/7 (see the coordinate caveat). In feature space the best DBSCAN setting finds 18 clusters with 23 % noise and agrees with K-Means at ARI = 0.78.
+
+**6. Route priorities.** Least-shaded routes (mean shade %): R13 Kazipara to Shewrapara (0 %), R18 Sony to Mirpur 1 (2 %), R07 Road 4A corridor (3 %); most-shaded: R03 Lake 10A corridor (65 %), R26 Girls School to Govt School (73 %), R05 Road 8A to Lake (74 %).
+
+### C. Wording that matches the evidence
+> Among the surveyed routes, observed pedestrian shade differed between neighbourhoods, also when routes were treated as the unit of analysis, and was positively associated with NDVI and mapped tree counts. Because the 599 points are clustered on 30 routes, inference was checked at route level; findings describe the surveyed routes and indicate association, not cause.
