@@ -1,0 +1,14 @@
+step,rows_affected,detail
+3.1 non-OSM road label,57,"values ['commercial'] are land-use labels, not OSM highway classes; kept as their own category"
+3.2 day/month swap repaired,180,Excel auto-parsed dd/mm text as mm/dd
+3.2 dates outside fieldwork window,0,window 2026-11-01 to 2026-12-09
+3.2 satellite window start > end,33,kept; satellite dates are informational only
+3.3 shade % outside 0-100,1,ids: OBS082 | values: 655
+3.3 NDVI sentinel (-1.0) set to missing,71,
+3.3 NDVI already missing in workbook,70,
+3.3 label vs % disagree strongly,15,"'None' with >=30 % shade, or 'Substantial' with <30 %; flagged, not changed"
+3.4 dropped planned / unverified rows,1,ids: OBS432
+3.4 area label differs from route plan,0,
+5 invalid GPS coordinates,20,"{('R09', 'longitude_equals_latitude'): 20}"
+5 stray points (step > JUMP_FACTOR x route median),0,JUMP_FACTOR = 4
+5 routes with repeating computed step pattern,24,"routes: R06, R07, R08, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30"

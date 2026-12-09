@@ -1,0 +1,95 @@
+{
+  "derived_cols": [
+    "tree_presence_observed",
+    "tree_probability_dynamicworld",
+    "greenery_level_satellite_estimate"
+  ],
+  "formula_cols": [
+    "tree_probability_dynamicworld",
+    "greenery_level_satellite_estimate",
+    "observer_id",
+    "tree_presence_observed",
+    "second_observer_id",
+    "record_status"
+  ],
+  "buffer_radii_m": [
+    50,
+    100,
+    200
+  ],
+  "buffer_cols": [
+    "nbr_points_50m",
+    "nbr_shade_mean_50m",
+    "nbr_ndvi_mean_50m",
+    "nbr_trees_mean_50m",
+    "nbr_points_100m",
+    "nbr_shade_mean_100m",
+    "nbr_ndvi_mean_100m",
+    "nbr_trees_mean_100m",
+    "nbr_points_200m",
+    "nbr_shade_mean_200m",
+    "nbr_ndvi_mean_200m",
+    "nbr_trees_mean_200m",
+    "green_share_50m",
+    "water_share_50m",
+    "road_len_50m",
+    "green_share_100m",
+    "water_share_100m",
+    "road_len_100m",
+    "green_share_200m",
+    "water_share_200m",
+    "road_len_200m"
+  ],
+  "osm_layers_available": [
+    "green",
+    "roads",
+    "water"
+  ],
+  "osm_status": [
+    {
+      "layer": "trees",
+      "source": "unavailable (download failed)",
+      "features": 0
+    },
+    {
+      "layer": "green",
+      "source": "live",
+      "features": 292
+    },
+    {
+      "layer": "water",
+      "source": "live (partial)",
+      "features": 43
+    },
+    {
+      "layer": "roads",
+      "source": "live",
+      "features": 6473
+    }
+  ],
+  "ndvi_min_valid": -0.99,
+  "invalid_coord_ids": [
+    "OBS161",
+    "OBS162",
+    "OBS163",
+    "OBS164",
+    "OBS165",
+    "OBS166",
+    "OBS167",
+    "OBS168",
+    "OBS169",
+    "OBS170",
+    "OBS171",
+    "OBS172",
+    "OBS173",
+    "OBS174",
+    "OBS175",
+    "OBS176",
+    "OBS177",
+    "OBS178",
+    "OBS179",
+    "OBS180"
+  ],
+  "n_rows": 599,
+  "crs_projected": "EPSG:32646"
+}
